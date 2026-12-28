@@ -27,7 +27,8 @@ export const routes = [
     element: <Layout />,
     errorElement: <Error404 />,
     children: [
-      { path: '/', element: <Home />, protected: true },
+      { path: '/', element: <Dashboard />, protected: true },
+      { path: '/quotations', element: <Home />, protected: true },
       { path: '/dashboard', element: <Dashboard />, protected: true },
       { path: '/reports', element: <Reports />, protected: true },
       { path: '/movements', element: <Movements />, protected: true },

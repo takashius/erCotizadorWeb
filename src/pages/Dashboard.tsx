@@ -157,7 +157,7 @@ const Dashboard: React.FC = () => {
   const { data, isLoading, isFetching, error, refetch } = useCotizaDashboard(filters)
   const downloadMutation = useDownloadPDF()
 
-  const currency = data?.company.currencySymbol || '$'
+  const currency = '$'
 
   const applyPreset = (nextPreset: DatePreset) => {
     setPreset(nextPreset)

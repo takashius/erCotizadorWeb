@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { HomeOutlined, DashboardOutlined, FilePdfOutlined, WalletOutlined, BookOutlined, UserOutlined, ShoppingOutlined, SettingOutlined } from '@ant-design/icons';
+import { DashboardOutlined, FileTextOutlined, FilePdfOutlined, WalletOutlined, BookOutlined, UserOutlined, ShoppingOutlined, SettingOutlined } from '@ant-design/icons';
 import { useAuth } from '../context/AuthContext';
 import { getColorFromLocalStorage } from '../theme/colorPalette';
 import { useTranslation } from 'react-i18next';
@@ -43,11 +43,15 @@ const Sidebar = () => {
       return true
     }
 
+    if (path === '/' && currentPath === '/dashboard') {
+      return true
+    }
+
     if (path === '/clients' && currentPath.startsWith('/client/')) {
       return true
     }
 
-    if (path === '/' && currentPath.startsWith('/quotation/')) {
+    if (path === '/quotations' && currentPath.startsWith('/quotation/')) {
       return true
     }
 
@@ -108,21 +112,21 @@ const Sidebar = () => {
                 dark:hover:bg-gray-700 group`}
                 onClick={() => setIsSidebarOpen(false)}
               >
-                <HomeOutlined className="w-5 h-5 text-gray-300 transition duration-75 group-hover:text-white" />
+                <DashboardOutlined className="w-5 h-5 text-gray-300 transition duration-75 group-hover:text-white" />
                 <span className="ms-3 group-hover:text-white">{t('menu.home')}</span>
               </Link>
             </li>
             <li>
               <Link
-                to="/dashboard"
+                to="/quotations"
                 className={`flex items-center p-2 text-white rounded-lg ${currentColor.hover} 
-                ${isActive('/dashboard') ? currentColor.menuActive : currentColor.bg} 
-                ${isActive('/dashboard') ? 'dark:bg-gray-700' : 'dark:bg-gray-800'}
+                ${isActive('/quotations') ? currentColor.menuActive : currentColor.bg} 
+                ${isActive('/quotations') ? 'dark:bg-gray-700' : 'dark:bg-gray-800'}
                 dark:hover:bg-gray-700 group`}
                 onClick={() => setIsSidebarOpen(false)}
               >
-                <DashboardOutlined className="w-5 h-5 text-gray-300 transition duration-75 group-hover:text-white" />
-                <span className="ms-3 group-hover:text-white">{t('menu.dashboard')}</span>
+                <FileTextOutlined className="w-5 h-5 text-gray-300 transition duration-75 group-hover:text-white" />
+                <span className="ms-3 group-hover:text-white">{t('menu.quotations')}</span>
               </Link>
             </li>
             <li>

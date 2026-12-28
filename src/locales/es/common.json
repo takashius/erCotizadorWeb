@@ -9,6 +9,7 @@
   "saveError": "Ocurrio un error al guardar",
   "menu": {
     "home": "Inicio",
+    "quotations": "Cotizaciones",
     "dashboard": "Dashboard",
     "reports": "Reportes",
     "movements": "Movimientos",

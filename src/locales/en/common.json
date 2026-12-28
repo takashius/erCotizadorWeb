@@ -9,6 +9,7 @@
   "saveError": "An error occurred while saving",
   "menu": {
     "home": "Home",
+    "quotations": "Quotations",
     "dashboard": "Dashboard",
     "reports": "Reports",
     "movements": "Movements",

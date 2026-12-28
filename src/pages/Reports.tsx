@@ -145,7 +145,7 @@ const Reports: React.FC = () => {
   const { data, isLoading, isFetching, error, refetch } = useCotizaReport(filters)
   const downloadPdfMutation = useDownloadReportPDF()
 
-  const currency = data?.company.currencySymbol || '$'
+  const currency = '$'
 
   const applyPreset = (next: DatePreset) => {
     setPreset(next)
