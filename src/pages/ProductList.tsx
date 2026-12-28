@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Table, Button, Input, Popconfirm, message, List, Card } from 'antd'
+import { Table, Button, Input, Popconfirm, message, List, Card, Spin } from 'antd'
 import { SearchOutlined, PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons'
 import AddProductModal from '../components/AddProductModal'
 import { useTranslation } from 'react-i18next'
@@ -198,40 +198,37 @@ const ProductList = () => {
         />
       </div>
       <div className="block md:hidden">
-        {mobileData.length > 0 &&
-          <>
-            <List
-              dataSource={mobileData}
-              renderItem={item => (
-                <Card className="mb-2">
-                  <p><strong>{t('home.title')}: </strong>{item.name}</p>
-                  {(item.description != undefined && item.description) &&
-                    <p><strong>{t('GeneralSettings.description')}: </strong>{item.description}</p>
-                  }
-                  <p><strong>{t('AddProductModal.price')}: </strong>{item.price}</p>
-                  <div className='mt-4'>
-                    <Button icon={<EditOutlined />} type='primary' onClick={() => handleEdit(item)} />
-                    <Popconfirm
-                      title={t('quotationDetails.deleteConfirmTitle')}
-                      description={t('quotationDetails.deleteConfirmDescription')}
-                      onConfirm={() => handleDelete(item._id)}
-                      okText={t('home.confirmOkText')}
-                      cancelText={t('home.confirmCancelText')}
-                    >
-                      <Button
-                        icon={<DeleteOutlined />} className="ml-2"
-                        type='primary'
-                        loading={loadingId === item._id && deleteProductMutation.isPending}
-                      />
-                    </Popconfirm>
-                  </div>
-                </Card>
-              )}
-            />
-          </>
-        }
+        <List
+          loading={isLoading && mobileData.length === 0}
+          dataSource={mobileData}
+          renderItem={item => (
+            <Card className="mb-2">
+              <p><strong>{t('home.title')}: </strong>{item.name}</p>
+              {(item.description != undefined && item.description) &&
+                <p><strong>{t('GeneralSettings.description')}: </strong>{item.description}</p>
+              }
+              <p><strong>{t('AddProductModal.price')}: </strong>{item.price}</p>
+              <div className='mt-4'>
+                <Button icon={<EditOutlined />} type='primary' onClick={() => handleEdit(item)} />
+                <Popconfirm
+                  title={t('quotationDetails.deleteConfirmTitle')}
+                  description={t('quotationDetails.deleteConfirmDescription')}
+                  onConfirm={() => handleDelete(item._id)}
+                  okText={t('home.confirmOkText')}
+                  cancelText={t('home.confirmCancelText')}
+                >
+                  <Button
+                    icon={<DeleteOutlined />} className="ml-2"
+                    type='primary'
+                    loading={loadingId === item._id && deleteProductMutation.isPending}
+                  />
+                </Popconfirm>
+              </div>
+            </Card>
+          )}
+        />
         <div ref={loaderRef} className="text-center mt-4">
-          {isLoading && <Button loading></Button>}
+          {isLoading && mobileData.length > 0 && <Spin />}
         </div>
       </div>
       <AddProductModal

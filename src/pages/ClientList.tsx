@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Table, Button, Input, Popconfirm, message, List, Card } from 'antd'
+import { Table, Button, Input, Popconfirm, message, List, Card, Spin } from 'antd'
 import { SearchOutlined, PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons'
 import AddClientModal from '../components/AddClientModal'
 import { useTranslation } from 'react-i18next'
@@ -177,38 +177,35 @@ const ClientList = () => {
         />
       </div>
       <div className="block md:hidden">
-        {mobileData.length > 0 &&
-          <>
-            <List
-              dataSource={mobileData}
-              renderItem={item => (
-                <Card className="mb-2">
-                  <p><strong>{t('home.title')}: </strong>{item.title}</p>
-                  <p><strong>{t('register.name')}: </strong>{item.name} {item.lastname}</p>
-                  <p><strong>{t('register.rif')}: </strong>{item.rif}</p>
-                  <div className='mt-4'>
-                    <Link to={`/client/${item._id}`}> <Button type='primary' icon={<EditOutlined />} /> </Link>
-                    <Popconfirm
-                      title={t('ClientList.deleteConfirmTitle')}
-                      description={t('ClientList.deleteConfirmDescription')}
-                      onConfirm={() => handleDelete(item._id)}
-                      okText={t('home.confirmOkText')}
-                      cancelText={t('home.confirmCancelText')}
-                    >
-                      <Button
-                        icon={<DeleteOutlined />} className="ml-2"
-                        type='primary'
-                        loading={loadingId === item._id && deleteClientMutation.isPending}
-                      />
-                    </Popconfirm>
-                  </div>
-                </Card>
-              )}
-            />
-          </>
-        }
+        <List
+          loading={isLoading && mobileData.length === 0}
+          dataSource={mobileData}
+          renderItem={item => (
+            <Card className="mb-2">
+              <p><strong>{t('home.title')}: </strong>{item.title}</p>
+              <p><strong>{t('register.name')}: </strong>{item.name} {item.lastname}</p>
+              <p><strong>{t('register.rif')}: </strong>{item.rif}</p>
+              <div className='mt-4'>
+                <Link to={`/client/${item._id}`}> <Button type='primary' icon={<EditOutlined />} /> </Link>
+                <Popconfirm
+                  title={t('ClientList.deleteConfirmTitle')}
+                  description={t('ClientList.deleteConfirmDescription')}
+                  onConfirm={() => handleDelete(item._id)}
+                  okText={t('home.confirmOkText')}
+                  cancelText={t('home.confirmCancelText')}
+                >
+                  <Button
+                    icon={<DeleteOutlined />} className="ml-2"
+                    type='primary'
+                    loading={loadingId === item._id && deleteClientMutation.isPending}
+                  />
+                </Popconfirm>
+              </div>
+            </Card>
+          )}
+        />
         <div ref={loaderRef} className="text-center mt-4">
-          {isLoading && <Button loading></Button>}
+          {isLoading && mobileData.length > 0 && <Spin />}
         </div>
       </div>
       <AddClientModal visible={modalVisible} onCreate={handleCreate} onCancel={() => setModalVisible(false)} />
