@@ -271,3 +271,157 @@ export interface NewMoneyFlow {
 export interface UpdateMoneyFlow extends NewMoneyFlow {
   id: string
 }
+
+export interface DashboardFilters {
+  startDate?: string
+  endDate?: string
+  status?: string
+  customer?: string
+}
+
+export interface DashboardStatusBucket {
+  status: 'open' | 'close' | 'done' | 'cancelled'
+  count: number
+  subtotal: number
+  totalIva: number
+  total: number
+  percentage: number
+}
+
+export interface DashboardMonthlyPoint {
+  month: string
+  count: number
+  invoicedCount: number
+  subtotal: number
+  totalIva: number
+  total: number
+  income: number
+  expense: number
+  netFlow: number
+  avgRate: number
+}
+
+export interface DashboardTopCustomer {
+  _id: string
+  title: string
+  name: string
+  lastname: string
+  rif: string
+  email: string
+  count: number
+  subtotal: number
+  totalIva: number
+  total: number
+  collected: number
+  pending: number
+  lastDate: string
+}
+
+export interface DashboardTopProduct {
+  masterId: string | null
+  name: string
+  quantitySold: number
+  occurrences: number
+  revenue: number
+  avgPrice: number
+  withIva: boolean
+}
+
+export interface DashboardCategoryFlow {
+  category: string
+  type: 'income' | 'expense'
+  amount: number
+  count: number
+}
+
+export interface DashboardQuotationRow {
+  _id: string
+  title: string
+  status: 'open' | 'close' | 'done' | 'cancelled'
+  number: number
+  sequence: number
+  date: string
+  isoDate: string
+  rate: number
+  discount: number
+  typeDiscount: 'percentage' | 'fixed'
+  discountAmount: number
+  subtotal: number
+  taxableBase: number
+  exemptBase: number
+  totalIva: number
+  grandTotal: number
+  totalLocal: number
+  collected: number
+  expenses: number
+  pendingBalance: number
+  netProfit: number
+  paymentStatus: 'paid' | 'partial' | 'unpaid'
+  productsCount: number
+  itemsQuantity: number
+  customer: {
+    _id: string
+    title: string
+    name: string
+    lastname: string
+    rif: string
+  } | null
+  createdBy: string
+}
+
+export interface DashboardCustomerOption {
+  _id: string
+  title: string
+  name: string
+  lastname: string
+}
+
+export interface DashboardResponse {
+  company: {
+    name: string
+    currencySymbol: string
+    currencyRate: string
+    iva: number
+    correlatives: {
+      manageInvoiceCorrelative: boolean
+      invoice: number
+    }
+  }
+  summary: {
+    totalQuotations: number
+    invoicedCount: number
+    openCount: number
+    closeCount: number
+    doneCount: number
+    cancelledCount: number
+    conversionRate: number
+    subtotalAmount: number
+    taxableBase: number
+    exemptBase: number
+    totalIva: number
+    totalDiscounts: number
+    totalQuoted: number
+    totalInvoicedAmount: number
+    averageTicket: number
+    averageRate: number
+    latestRate: number
+    totalProductsSold: number
+    uniqueCustomers: number
+    collection: {
+      totalIncome: number
+      totalExpense: number
+      netCashFlow: number
+      linkedIncome: number
+      linkedExpense: number
+      pendingCollection: number
+      collectionRate: number
+    }
+  }
+  byStatus: DashboardStatusBucket[]
+  monthlyTrend: DashboardMonthlyPoint[]
+  topCustomers: DashboardTopCustomer[]
+  topProducts: DashboardTopProduct[]
+  moneyFlowByCategory: DashboardCategoryFlow[]
+  quotations: DashboardQuotationRow[]
+  customersList: DashboardCustomerOption[]
+}

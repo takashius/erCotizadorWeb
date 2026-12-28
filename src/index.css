@@ -19,3 +19,14 @@ body.dark .bg-white {
 body {
   @apply bg-gray-100 dark:bg-gray-900;
 }
+
+.dashboard-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+@supports not (content-visibility: auto) {
+  .dashboard-section {
+    contain: layout style paint;
+  }
+}

@@ -5,7 +5,12 @@ import {
   UseMutationResult
 } from '@tanstack/react-query'
 import ERDEAxios from './ERDEAxios'
-import { Quotation, QuotationDetail } from '../types'
+import {
+  Quotation,
+  QuotationDetail,
+  DashboardFilters,
+  DashboardResponse
+} from '../types'
 
 export const useCotizaList = (): UseQueryResult<Quotation[], Error> => {
   return useQuery<Quotation[], Error>({
@@ -14,6 +19,26 @@ export const useCotizaList = (): UseQueryResult<Quotation[], Error> => {
     queryFn: async () => {
       const response = await ERDEAxios.get<Quotation[]>('/cotiza')
       return response.data as Quotation[]
+    }
+  })
+}
+
+export const useCotizaDashboard = (
+  filters: DashboardFilters
+): UseQueryResult<DashboardResponse, Error> => {
+  return useQuery<DashboardResponse, Error>({
+    queryKey: ['cotizaDashboard', filters],
+    retry: false,
+    queryFn: async () => {
+      const params: Record<string, string> = {}
+      if (filters.startDate) params.startDate = filters.startDate
+      if (filters.endDate) params.endDate = filters.endDate
+      if (filters.status && filters.status !== 'all') params.status = filters.status
+      if (filters.customer && filters.customer !== 'all') params.customer = filters.customer
+      const response = await ERDEAxios.get<DashboardResponse>('/cotiza/dashboard', {
+        params
+      })
+      return response.data
     }
   })
 }
