@@ -10,6 +10,7 @@
   "menu": {
     "home": "Home",
     "dashboard": "Dashboard",
+    "reports": "Reports",
     "customer": "Customers",
     "products": "Products",
     "settings": "Settings",
@@ -458,6 +459,91 @@
       "viewDetail": "View detail",
       "summaryTotal": "Displayed totals",
       "budgetPdf": "Budget"
+    }
+  },
+  "reports": {
+    "title": "Reports Center",
+    "subtitle": "Generate, filter, preview, and export professional PDF reports for quotations and invoices",
+    "exportPdf": "Export PDF",
+    "exportSuccess": "PDF report downloaded successfully",
+    "exportError": "Could not generate the PDF report",
+    "selectTemplate": "Report Type",
+    "templates": {
+      "general": {
+        "title": "General",
+        "desc": "Full listing with subtotal, tax, collections, and balances"
+      },
+      "fiscal": {
+        "title": "Fiscal & Tax",
+        "desc": "Taxable base, exempt amount, VAT, and local conversion"
+      },
+      "receivables": {
+        "title": "Receivables",
+        "desc": "Pending balances and aging buckets (0-90+ days)"
+      },
+      "byCustomer": {
+        "title": "By Customer",
+        "desc": "Consolidated billing, collections, and revenue share"
+      },
+      "byProduct": {
+        "title": "By Product",
+        "desc": "Units sold, average price, and revenue per item"
+      },
+      "cashflow": {
+        "title": "Profitability",
+        "desc": "Linked income vs expenses and net margin per document"
+      }
+    },
+    "filtersTitle": "Report Filters",
+    "pdfOptionsTitle": "PDF Options",
+    "presets": {
+      "today": "Today",
+      "last7": "7 days",
+      "thisMonth": "This month",
+      "prevMonth": "Last month",
+      "thisQuarter": "Quarter",
+      "thisYear": "This year",
+      "all": "All"
+    },
+    "filters": {
+      "docType": "Document type",
+      "allDocs": "All documents",
+      "invoiced": "Invoiced / Correlative",
+      "quotesOnly": "Quotes only",
+      "product": "Product / Service",
+      "allProducts": "All products",
+      "ivaFilter": "Tax (VAT)",
+      "allIva": "Taxable & Exempt",
+      "withIva": "Taxable only",
+      "exemptOnly": "Exempt only",
+      "minAmount": "Min amount",
+      "maxAmount": "Max amount"
+    },
+    "pdf": {
+      "language": "PDF Language",
+      "spanish": "Spanish",
+      "english": "English",
+      "orientation": "Orientation",
+      "landscape": "Landscape (recommended)",
+      "portrait": "Portrait",
+      "includeItems": "Include product line items",
+      "showLocalCurrency": "Show local currency conversion"
+    },
+    "aging": {
+      "b0_30": "0 - 30 days",
+      "b31_60": "31 - 60 days",
+      "b61_90": "61 - 90 days",
+      "b90plus": "90+ days",
+      "days": "Age"
+    },
+    "preview": {
+      "title": "Report Preview",
+      "records": "records",
+      "localTotal": "Local Amt",
+      "expenses": "Expenses",
+      "netMargin": "Net Margin",
+      "marginPct": "Margin %",
+      "share": "Share %"
     }
   }
 }

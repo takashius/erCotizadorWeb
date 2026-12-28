@@ -3,6 +3,7 @@ import RootAuth from './components/RootAuth'
 import Error404 from './pages/Error404'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
+import Reports from './pages/Reports'
 import Users from './pages/Users'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
@@ -26,6 +27,7 @@ export const routes = [
     children: [
       { path: '/', element: <Home />, protected: true },
       { path: '/dashboard', element: <Dashboard />, protected: true },
+      { path: '/reports', element: <Reports />, protected: true },
       { path: '/users', element: <Users />, protected: true },
       { path: '/quotation/:id', element: <QuotationDetails />, protected: true },
       { path: '/clients', element: <ClientList />, protected: true },

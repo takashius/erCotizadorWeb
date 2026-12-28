@@ -9,8 +9,42 @@ import {
   Quotation,
   QuotationDetail,
   DashboardFilters,
-  DashboardResponse
+  DashboardResponse,
+  ReportFilters,
+  ReportPdfOptions,
+  ReportResponse
 } from '../types'
+
+const buildReportParams = (
+  filters: ReportFilters,
+  pdfOptions?: ReportPdfOptions
+): Record<string, string> => {
+  const params: Record<string, string> = {}
+  if (filters.startDate) params.startDate = filters.startDate
+  if (filters.endDate) params.endDate = filters.endDate
+  if (filters.status && filters.status !== 'all') params.status = filters.status
+  if (filters.customer && filters.customer !== 'all') params.customer = filters.customer
+  if (filters.docType && filters.docType !== 'all') params.docType = filters.docType
+  if (filters.paymentStatus && filters.paymentStatus !== 'all') {
+    params.paymentStatus = filters.paymentStatus
+  }
+  if (filters.product && filters.product !== 'all') params.product = filters.product
+  if (filters.ivaFilter && filters.ivaFilter !== 'all') params.ivaFilter = filters.ivaFilter
+  if (filters.minAmount !== undefined && filters.minAmount !== null) {
+    params.minAmount = String(filters.minAmount)
+  }
+  if (filters.maxAmount !== undefined && filters.maxAmount !== null) {
+    params.maxAmount = String(filters.maxAmount)
+  }
+  if (pdfOptions) {
+    params.reportType = pdfOptions.reportType
+    params.language = pdfOptions.language
+    params.orientation = pdfOptions.orientation
+    params.includeItems = String(pdfOptions.includeItems)
+    params.showLocalCurrency = String(pdfOptions.showLocalCurrency)
+  }
+  return params
+}
 
 export const useCotizaList = (): UseQueryResult<Quotation[], Error> => {
   return useQuery<Quotation[], Error>({
@@ -40,6 +74,68 @@ export const useCotizaDashboard = (
       })
       return response.data
     }
+  })
+}
+
+export const useCotizaReport = (
+  filters: ReportFilters
+): UseQueryResult<ReportResponse, Error> => {
+  return useQuery<ReportResponse, Error>({
+    queryKey: ['cotizaReport', filters],
+    retry: false,
+    queryFn: async () => {
+      const params = buildReportParams(filters)
+      const response = await ERDEAxios.get<ReportResponse>('/cotiza/reports', {
+        params
+      })
+      return response.data
+    }
+  })
+}
+
+const downloadReportPDF = async ({
+  filters,
+  pdfOptions
+}: {
+  filters: ReportFilters
+  pdfOptions: ReportPdfOptions
+}): Promise<void> => {
+  try {
+    localStorage.setItem('responseType', 'blob')
+    const params = buildReportParams(filters, pdfOptions)
+    const response = await ERDEAxios.get('/cotiza/reports/pdf', {
+      params,
+      responseType: 'blob'
+    })
+
+    const today = new Date().toISOString().slice(0, 10)
+    const blob = new Blob([response.data], { type: 'application/pdf' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', `reporte_${pdfOptions.reportType}_${today}.pdf`)
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.URL.revokeObjectURL(url)
+  } finally {
+    localStorage.removeItem('responseType')
+  }
+}
+
+export const useDownloadReportPDF = (): UseMutationResult<
+  void,
+  Error,
+  { filters: ReportFilters; pdfOptions: ReportPdfOptions },
+  unknown
+> => {
+  return useMutation<
+    void,
+    Error,
+    { filters: ReportFilters; pdfOptions: ReportPdfOptions },
+    unknown
+  >({
+    mutationFn: downloadReportPDF
   })
 }
 

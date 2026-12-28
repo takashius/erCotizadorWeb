@@ -10,6 +10,7 @@
   "menu": {
     "home": "Inicio",
     "dashboard": "Dashboard",
+    "reports": "Reportes",
     "customer": "Clientes",
     "products": "Productos",
     "settings": "Configuración",
@@ -458,6 +459,91 @@
       "viewDetail": "Ver detalle",
       "summaryTotal": "Totales mostrados",
       "budgetPdf": "Presupuesto"
+    }
+  },
+  "reports": {
+    "title": "Centro de Reportes",
+    "subtitle": "Genera, filtra, previsualiza y exporta reportes profesionales en PDF de tus cotizaciones y facturas",
+    "exportPdf": "Exportar PDF",
+    "exportSuccess": "Reporte PDF descargado correctamente",
+    "exportError": "No se pudo generar el reporte PDF",
+    "selectTemplate": "Tipo de Reporte",
+    "templates": {
+      "general": {
+        "title": "General",
+        "desc": "Listado completo con subtotal, IVA, cobros y saldos"
+      },
+      "fiscal": {
+        "title": "Fiscal e IVA",
+        "desc": "Base imponible, monto exento, IVA y conversión BCV"
+      },
+      "receivables": {
+        "title": "Cuentas por Cobrar",
+        "desc": "Saldos pendientes y antigüedad de cartera (0-90+ días)"
+      },
+      "byCustomer": {
+        "title": "Por Cliente",
+        "desc": "Consolidado de facturación, cobranza y % participación"
+      },
+      "byProduct": {
+        "title": "Por Producto",
+        "desc": "Unidades vendidas, precio promedio e ingresos por ítem"
+      },
+      "cashflow": {
+        "title": "Rentabilidad",
+        "desc": "Ingresos vs egresos vinculados y margen neto por doc."
+      }
+    },
+    "filtersTitle": "Filtros del Reporte",
+    "pdfOptionsTitle": "Opciones del PDF",
+    "presets": {
+      "today": "Hoy",
+      "last7": "7 días",
+      "thisMonth": "Este mes",
+      "prevMonth": "Mes anterior",
+      "thisQuarter": "Trimestre",
+      "thisYear": "Este año",
+      "all": "Todo"
+    },
+    "filters": {
+      "docType": "Tipo de documento",
+      "allDocs": "Todos los documentos",
+      "invoiced": "Facturadas / Con correlativo",
+      "quotesOnly": "Solo presupuestos",
+      "product": "Producto / Servicio",
+      "allProducts": "Todos los productos",
+      "ivaFilter": "Impuesto (IVA)",
+      "allIva": "Con y sin IVA",
+      "withIva": "Solo con IVA",
+      "exemptOnly": "Solo exentas",
+      "minAmount": "Monto mínimo",
+      "maxAmount": "Monto máximo"
+    },
+    "pdf": {
+      "language": "Idioma del PDF",
+      "spanish": "Español",
+      "english": "Inglés",
+      "orientation": "Orientación",
+      "landscape": "Horizontal (recomendado)",
+      "portrait": "Vertical",
+      "includeItems": "Incluir detalle de productos",
+      "showLocalCurrency": "Mostrar conversión Bs (Tasa BCV)"
+    },
+    "aging": {
+      "b0_30": "0 - 30 días",
+      "b31_60": "31 - 60 días",
+      "b61_90": "61 - 90 días",
+      "b90plus": "+90 días",
+      "days": "Antigüedad"
+    },
+    "preview": {
+      "title": "Vista Previa del Reporte",
+      "records": "registros",
+      "localTotal": "Total Bs",
+      "expenses": "Egresos",
+      "netMargin": "Margen Neto",
+      "marginPct": "Rent. %",
+      "share": "% Part."
     }
   }
 }

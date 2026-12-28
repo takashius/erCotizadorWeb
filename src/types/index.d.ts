@@ -425,3 +425,128 @@ export interface DashboardResponse {
   quotations: DashboardQuotationRow[]
   customersList: DashboardCustomerOption[]
 }
+
+export type ReportType =
+  | 'general'
+  | 'fiscal'
+  | 'receivables'
+  | 'byCustomer'
+  | 'byProduct'
+  | 'cashflow'
+
+export interface ReportFilters {
+  startDate?: string
+  endDate?: string
+  status?: string
+  customer?: string
+  docType?: 'all' | 'invoiced' | 'quotesOnly'
+  paymentStatus?: 'all' | 'paid' | 'partial' | 'unpaid'
+  product?: string
+  ivaFilter?: 'all' | 'withIva' | 'exemptOnly'
+  minAmount?: number
+  maxAmount?: number
+}
+
+export interface ReportPdfOptions {
+  reportType: ReportType
+  language: 'es' | 'en'
+  orientation: 'landscape' | 'portrait'
+  includeItems: boolean
+  showLocalCurrency: boolean
+}
+
+export interface ReportQuotationProduct {
+  name: string
+  price: number
+  amount: number
+  iva: boolean
+}
+
+export interface ReportQuotationRow extends DashboardQuotationRow {
+  daysSinceIssue: number
+  products: ReportQuotationProduct[]
+}
+
+export interface ReportCustomerRow {
+  _id: string
+  title: string
+  name: string
+  lastname: string
+  rif: string
+  email: string
+  count: number
+  subtotal: number
+  totalIva: number
+  total: number
+  collected: number
+  pending: number
+  share: number
+}
+
+export interface ReportProductRow extends DashboardTopProduct {
+  share: number
+}
+
+export interface ReportAgingBucket {
+  count: number
+  amount: number
+}
+
+export interface ReportResponse {
+  company: {
+    name: string
+    rif: string
+    address: string
+    phone: string
+    email: string
+    logo: string
+    currencySymbol: string
+    currencyRate: string
+    iva: number
+    pdfLanguage: 'es' | 'en'
+  }
+  appliedFilters: {
+    startDate: string | null
+    endDate: string | null
+    status: string
+    customer: string
+    customerName: string | null
+    docType: string
+    paymentStatus: string
+    product: string
+    productName: string | null
+    ivaFilter: string
+    minAmount: number | null
+    maxAmount: number | null
+  }
+  summary: {
+    totalQuotations: number
+    invoicedCount: number
+    subtotalAmount: number
+    taxableBase: number
+    exemptBase: number
+    totalIva: number
+    totalDiscounts: number
+    totalQuoted: number
+    averageRate: number
+    collection: {
+      linkedIncome: number
+      linkedExpense: number
+      pendingCollection: number
+      netMargin: number
+      collectionRate: number
+    }
+  }
+  agingBuckets: {
+    b0_30: ReportAgingBucket
+    b31_60: ReportAgingBucket
+    b61_90: ReportAgingBucket
+    b90plus: ReportAgingBucket
+  }
+  quotations: ReportQuotationRow[]
+  receivables: ReportQuotationRow[]
+  byCustomer: ReportCustomerRow[]
+  byProduct: ReportProductRow[]
+  customersList: DashboardCustomerOption[]
+  productsList: Array<{ _id: string; name: string }>
+}
