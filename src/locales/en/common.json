@@ -358,7 +358,9 @@
     "ivaRate": "VAT %",
     "ivaAmount": "VAT Amount",
     "ivaRetention": "VAT Retained",
-    "retentionVoucher": "Retention Voucher"
+    "retentionVoucher": "Retention Voucher",
+    "cotizaLabel": "Linked Quotation (optional)",
+    "cotizaPlaceholder": "Leave empty for global operating expense/income"
   },
   "WebSettings": {
     "title": "Web Preferences",

@@ -24,6 +24,7 @@ import {
   useMoneyFlowCounterparties,
   useUpdateMoneyFlow
 } from '../api/moneyFlow'
+import { useCotizaList } from '../api/cotiza'
 import type { MoneyFlow, MoneyFlowFiscal } from '../types'
 
 interface MoneyFlowFormDrawerProps {
@@ -41,6 +42,7 @@ interface MoneyFlowFormValues {
   amount: number
   type: 'income' | 'expense'
   category: string
+  cotiza?: string
   date?: Dayjs
   includeInBook?: boolean
   fiscal?: MoneyFlowFiscal
@@ -63,6 +65,7 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
   const updateMoneyFlowMutation = useUpdateMoneyFlow()
   const { data: categories, isLoading, refetch } = useMoneyFlowCategories()
   const { data: counterparties = [] } = useMoneyFlowCounterparties()
+  const { data: quotations = [] } = useCotizaList()
   const createCategoryMutation = useCreateMoneyFlowCategory()
   const [newCategory, setNewCategory] = useState<string>('')
 
@@ -73,11 +76,16 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
     if (!visible) return
     if (initialValues) {
       const dateSource = initialValues.date || initialValues.created?.date
+      const initialCotizaId =
+        typeof initialValues.cotiza === 'string'
+          ? initialValues.cotiza
+          : initialValues.cotiza?._id
       form.setFieldsValue({
         title: initialValues.title,
         amount: initialValues.amount,
         type: initialValues.type,
         category: initialValues.category?._id || '',
+        cotiza: quotationId || initialCotizaId || undefined,
         date: dateSource ? dayjs(dateSource) : dayjs(),
         includeInBook: Boolean(initialValues.includeInBook),
         fiscal: {
@@ -102,6 +110,7 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
       form.setFieldsValue({
         amount: 0,
         type: defaultType,
+        cotiza: quotationId || undefined,
         date: dayjs(),
         includeInBook: defaultIncludeInBook,
         fiscal: {
@@ -116,7 +125,7 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
         }
       })
     }
-  }, [initialValues, visible, form, defaultType, defaultIncludeInBook])
+  }, [initialValues, visible, form, defaultType, defaultIncludeInBook, quotationId])
 
   const recalculateTotals = () => {
     const fiscal = form.getFieldValue('fiscal') as MoneyFlowFiscal | undefined
@@ -150,16 +159,13 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
     form
       .validateFields()
       .then((values) => {
+        const resolvedCotiza = quotationId ?? (values.cotiza || '')
         const payload = {
           title: values.title,
           amount: Number(values.amount || 0),
           type: values.type,
           category: values.category,
-          cotiza:
-            quotationId ||
-            (typeof initialValues?.cotiza === 'string'
-              ? initialValues.cotiza
-              : initialValues?.cotiza?._id),
+          cotiza: resolvedCotiza,
           date: values.date ? values.date.toISOString() : new Date().toISOString(),
           includeInBook: Boolean(values.includeInBook),
           fiscal: values.includeInBook ? values.fiscal : undefined
@@ -317,6 +323,26 @@ const MoneyFlowFormDrawer: React.FC<MoneyFlowFormDrawerProps> = ({
               </Form.Item>
             </Col>
           </Row>
+
+          {!quotationId && (
+            <Form.Item name="cotiza" label={t('moneyFlowForm.cotizaLabel')}>
+              <Select
+                allowClear
+                showSearch
+                optionFilterProp="label"
+                placeholder={t('moneyFlowForm.cotizaPlaceholder')}
+                options={quotations.map((q) => {
+                  const clientName = q.customer
+                    ? `${q.customer.name} ${q.customer.lastname || ''}`.trim()
+                    : ''
+                  return {
+                    value: q._id,
+                    label: `#${q.number || q.sequence} — ${q.title}${clientName ? ` (${clientName})` : ''}`
+                  }
+                })}
+              />
+            </Form.Item>
+          )}
 
           <div className="flex items-center justify-between bg-blue-50 dark:bg-gray-800 border border-blue-200 dark:border-gray-700 rounded-lg px-3 py-2 mb-3">
             <div>

@@ -358,7 +358,9 @@
     "ivaRate": "% IVA",
     "ivaAmount": "Monto IVA",
     "ivaRetention": "IVA Retenido",
-    "retentionVoucher": "N° Comp. Retención"
+    "retentionVoucher": "N° Comp. Retención",
+    "cotizaLabel": "Cotización asociada (opcional)",
+    "cotizaPlaceholder": "Dejar vacío para gasto/ingreso operativo global"
   },
   "WebSettings": {
     "title": "Preferencias web",
