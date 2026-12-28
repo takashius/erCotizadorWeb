@@ -245,6 +245,23 @@ export interface Correlative {
 }
 
 // Tipos necesarios para moneyFlow
+export interface MoneyFlowFiscal {
+  documentType?: 'factura' | 'nota_debito' | 'nota_credito'
+  invoiceNumber?: string
+  controlNumber?: string
+  affectedInvoice?: string
+  counterpartyName?: string
+  counterpartyRif?: string
+  exemptAmount?: number
+  taxableBase?: number
+  ivaRate?: number
+  ivaAmount?: number
+  ivaRetention?: number
+  retentionVoucher?: string
+  rate?: number
+  currency?: '$' | 'Bs' | '€'
+}
+
 export interface MoneyFlow {
   created: CreatedExtend
   _id: string
@@ -253,6 +270,15 @@ export interface MoneyFlow {
   type: 'income' | 'expense'
   category: MoneyFlowCategory
   company: string
+  cotiza?: {
+    _id: string
+    title: string
+    number: number
+    sequence: number
+  } | string
+  date?: string
+  includeInBook?: boolean
+  fiscal?: MoneyFlowFiscal
 }
 
 export interface MoneyFlowCategory {
@@ -265,11 +291,28 @@ export interface NewMoneyFlow {
   amount: number
   type: 'income' | 'expense'
   category: string
-  cotiza: string
+  cotiza?: string
+  date?: string
+  includeInBook?: boolean
+  fiscal?: MoneyFlowFiscal
 }
 
 export interface UpdateMoneyFlow extends NewMoneyFlow {
   id: string
+}
+
+export interface MoneyFlowFilters {
+  startDate?: string
+  endDate?: string
+  type?: 'all' | 'income' | 'expense'
+  category?: string
+  onlyFiscal?: boolean
+  search?: string
+}
+
+export interface CounterpartyOption {
+  name: string
+  rif: string
 }
 
 export interface DashboardFilters {
@@ -549,4 +592,80 @@ export interface ReportResponse {
   byProduct: ReportProductRow[]
   customersList: DashboardCustomerOption[]
   productsList: Array<{ _id: string; name: string }>
+}
+
+export type FiscalBookType = 'sales' | 'purchases' | 'both'
+
+export interface FiscalBookFilters {
+  month?: number
+  year?: number
+  startDate?: string
+  endDate?: string
+  currencyMode?: 'base' | 'Bs'
+  includeCancelled?: boolean
+}
+
+export interface FiscalBookEntry {
+  operationNumber: number
+  source: 'cotiza' | 'moneyFlow'
+  sourceId: string
+  date: string
+  rif: string
+  counterpartyName: string
+  documentType: 'factura' | 'nota_debito' | 'nota_credito' | 'anulada'
+  invoiceNumber: string
+  controlNumber: string
+  affectedInvoice: string
+  totalWithIva: number
+  exemptAmount: number
+  taxableBase: number
+  ivaRate: number
+  ivaAmount: number
+  ivaRetention: number
+  retentionVoucher: string
+  rate: number
+}
+
+export interface FiscalBookTotals {
+  totalWithIva: number
+  exemptAmount: number
+  taxableBase: number
+  ivaAmount: number
+  ivaRetention: number
+}
+
+export interface FiscalBooksResponse {
+  company: {
+    name: string
+    rif: string
+    address: string
+    phone: string
+    email: string
+    logo: string
+    iva: number
+    currencySymbol: string
+  }
+  period: {
+    label: string
+    startDate: string | null
+    endDate: string | null
+  }
+  displayCurrency: string
+  currencyMode: 'base' | 'Bs'
+  missingRateCount: number
+  sales: {
+    rows: FiscalBookEntry[]
+    totals: FiscalBookTotals
+  }
+  purchases: {
+    rows: FiscalBookEntry[]
+    totals: FiscalBookTotals
+  }
+  fiscalSummary: {
+    debitFiscal: number
+    creditFiscal: number
+    salesRetention: number
+    purchasesRetention: number
+    netVatPayable: number
+  }
 }

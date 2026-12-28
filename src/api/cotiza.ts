@@ -12,7 +12,10 @@ import {
   DashboardResponse,
   ReportFilters,
   ReportPdfOptions,
-  ReportResponse
+  ReportResponse,
+  FiscalBookFilters,
+  FiscalBookType,
+  FiscalBooksResponse
 } from '../types'
 
 const buildReportParams = (
@@ -136,6 +139,97 @@ export const useDownloadReportPDF = (): UseMutationResult<
     unknown
   >({
     mutationFn: downloadReportPDF
+  })
+}
+
+const buildFiscalBookParams = (
+  filters: FiscalBookFilters,
+  bookType?: FiscalBookType
+): Record<string, string> => {
+  const params: Record<string, string> = {}
+  if (filters.month && filters.year) {
+    params.month = String(filters.month)
+    params.year = String(filters.year)
+  } else {
+    if (filters.startDate) params.startDate = filters.startDate
+    if (filters.endDate) params.endDate = filters.endDate
+  }
+  if (filters.currencyMode) params.currencyMode = filters.currencyMode
+  if (filters.includeCancelled !== undefined) {
+    params.includeCancelled = String(filters.includeCancelled)
+  }
+  if (bookType) params.bookType = bookType
+  return params
+}
+
+export const useFiscalBooks = (
+  filters: FiscalBookFilters
+): UseQueryResult<FiscalBooksResponse, Error> => {
+  return useQuery<FiscalBooksResponse, Error>({
+    queryKey: ['fiscalBooks', filters],
+    retry: false,
+    queryFn: async () => {
+      const params = buildFiscalBookParams(filters)
+      const response = await ERDEAxios.get<FiscalBooksResponse>('/cotiza/books', { params })
+      return response.data
+    }
+  })
+}
+
+const downloadFiscalBook = async ({
+  filters,
+  bookType,
+  format
+}: {
+  filters: FiscalBookFilters
+  bookType: FiscalBookType
+  format: 'pdf' | 'excel'
+}): Promise<void> => {
+  try {
+    localStorage.setItem('responseType', 'blob')
+    const params = buildFiscalBookParams(filters, bookType)
+    const endpoint = format === 'excel' ? '/cotiza/books/excel' : '/cotiza/books/pdf'
+    const response = await ERDEAxios.get(endpoint, {
+      params,
+      responseType: 'blob'
+    })
+
+    const periodSlug =
+      filters.month && filters.year
+        ? `${String(filters.month).padStart(2, '0')}_${filters.year}`
+        : new Date().toISOString().slice(0, 10)
+    const ext = format === 'excel' ? 'xlsx' : 'pdf'
+    const mime =
+      format === 'excel'
+        ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        : 'application/pdf'
+    const blob = new Blob([response.data], { type: mime })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', `libro_${bookType}_${periodSlug}.${ext}`)
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.URL.revokeObjectURL(url)
+  } finally {
+    localStorage.removeItem('responseType')
+  }
+}
+
+export const useDownloadFiscalBook = (): UseMutationResult<
+  void,
+  Error,
+  { filters: FiscalBookFilters; bookType: FiscalBookType; format: 'pdf' | 'excel' },
+  unknown
+> => {
+  return useMutation<
+    void,
+    Error,
+    { filters: FiscalBookFilters; bookType: FiscalBookType; format: 'pdf' | 'excel' },
+    unknown
+  >({
+    mutationFn: downloadFiscalBook
   })
 }
 

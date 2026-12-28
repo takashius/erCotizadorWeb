@@ -8,9 +8,47 @@ import ERDEAxios from './ERDEAxios'
 import {
   MoneyFlow,
   MoneyFlowCategory,
+  MoneyFlowFilters,
+  CounterpartyOption,
   NewMoneyFlow,
   UpdateMoneyFlow
 } from '../types'
+
+export const useMoneyFlowList = (
+  filters: MoneyFlowFilters
+): UseQueryResult<MoneyFlow[], Error> => {
+  return useQuery<MoneyFlow[], Error>({
+    queryKey: ['moneyFlowAll', filters],
+    retry: false,
+    queryFn: async () => {
+      const params: Record<string, string> = {}
+      if (filters.startDate) params.startDate = filters.startDate
+      if (filters.endDate) params.endDate = filters.endDate
+      if (filters.type && filters.type !== 'all') params.type = filters.type
+      if (filters.category && filters.category !== 'all') params.category = filters.category
+      if (filters.onlyFiscal) params.onlyFiscal = 'true'
+      if (filters.search) params.search = filters.search
+      const response = await ERDEAxios.get<MoneyFlow[]>('/moneyFlow/all', { params })
+      return response.data as MoneyFlow[]
+    }
+  })
+}
+
+export const useMoneyFlowCounterparties = (): UseQueryResult<
+  CounterpartyOption[],
+  Error
+> => {
+  return useQuery<CounterpartyOption[], Error>({
+    queryKey: ['moneyFlowCounterparties'],
+    retry: false,
+    queryFn: async () => {
+      const response = await ERDEAxios.get<CounterpartyOption[]>(
+        '/moneyFlow/counterparties'
+      )
+      return response.data as CounterpartyOption[]
+    }
+  })
+}
 
 export const useMoneyFlowByCotiza = (
   idCotiza: string
