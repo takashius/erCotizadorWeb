@@ -262,7 +262,7 @@ const FiscalBooks: React.FC = () => {
 
   const renderSummaryRow = (totals: FiscalBookTotals, count: number) => (
     <Table.Summary fixed>
-      <Table.Summary.Row className="font-semibold bg-gray-50">
+      <Table.Summary.Row className="font-semibold bg-gray-50 dark:bg-gray-800">
         <Table.Summary.Cell index={0} colSpan={7}>
           {t('fiscalBooks.totals')} ({count})
         </Table.Summary.Cell>

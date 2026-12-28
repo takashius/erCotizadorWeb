@@ -1,7 +1,7 @@
-import { ThemeConfig } from "antd";
-import { getColorFromLocalStorage } from "./colorPalette"; // Asegúrate de tener la ruta correcta
+import { ThemeConfig, theme } from "antd";
+import { getColorFromLocalStorage } from "./colorPalette";
 
-export const getThemeConfig = (): ThemeConfig => {
+export const getThemeConfig = (darkMode = false): ThemeConfig => {
   const color = getColorFromLocalStorage();
 
   // Mapeo de clases de Tailwind a valores hexadecimales
@@ -35,10 +35,13 @@ export const getThemeConfig = (): ThemeConfig => {
   const primaryColor = colorMap[colorKey] || '#2563eb'; // Fallback a blue-600
 
   return {
+    algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
       colorPrimary: primaryColor,
-      colorBgLayout: "#f5f5f5",
-      colorBgContainer: "#ffffff",
+      colorBgLayout: darkMode ? "#111827" : "#f5f5f5",
+      colorBgContainer: darkMode ? "#1f2937" : "#ffffff",
+      colorBgElevated: darkMode ? "#1f2937" : "#ffffff",
+      ...(darkMode ? { colorBorderSecondary: "#374151" } : {}),
     },
     components: {
       Button: {

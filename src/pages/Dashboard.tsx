@@ -900,9 +900,9 @@ const Dashboard: React.FC = () => {
                   prefix={<DollarOutlined className="text-blue-600" />}
                   suffix={<span className="text-sm text-gray-500">{currency}</span>}
                 />
-                <div className="mt-3 pt-2 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                <div className="mt-3 pt-2 border-t border-gray-100 dark:border-gray-700 flex justify-between text-xs text-gray-500">
                   <span>{t('dashboard.kpi.invoicedAmount')}:</span>
-                  <span className="font-semibold text-gray-700">
+                  <span className="font-semibold text-gray-700 dark:text-gray-200">
                     {formatMoney(summary?.totalInvoicedAmount || 0, currency)}
                   </span>
                 </div>
@@ -916,7 +916,7 @@ const Dashboard: React.FC = () => {
                   value={summary?.totalQuotations || 0}
                   prefix={<FileTextOutlined className="text-indigo-600" />}
                 />
-                <div className="mt-3 pt-2 border-t border-gray-100 flex flex-wrap gap-2 justify-between text-xs text-gray-500">
+                <div className="mt-3 pt-2 border-t border-gray-100 dark:border-gray-700 flex flex-wrap gap-2 justify-between text-xs text-gray-500">
                   <span>
                     {t('dashboard.kpi.invoicedDocs')}:{' '}
                     <strong className="text-green-600">{summary?.invoicedCount || 0}</strong>
@@ -927,7 +927,7 @@ const Dashboard: React.FC = () => {
                   </span>
                   <span>
                     {t('dashboard.kpi.conversionRate')}:{' '}
-                    <strong className="text-gray-700">{summary?.conversionRate || 0}%</strong>
+                    <strong className="text-gray-700 dark:text-gray-200">{summary?.conversionRate || 0}%</strong>
                   </span>
                 </div>
               </Card>
@@ -967,15 +967,15 @@ const Dashboard: React.FC = () => {
                   prefix={<FundOutlined className="text-teal-600" />}
                   suffix={<span className="text-sm text-gray-500">{currency}</span>}
                 />
-                <div className="mt-3 pt-2 border-t border-gray-100 flex flex-wrap gap-2 justify-between text-xs text-gray-500">
+                <div className="mt-3 pt-2 border-t border-gray-100 dark:border-gray-700 flex flex-wrap gap-2 justify-between text-xs text-gray-500">
                   <span>
                     <TeamOutlined className="mr-1" />
                     {t('dashboard.kpi.uniqueCustomers')}:{' '}
-                    <strong className="text-gray-700">{summary?.uniqueCustomers || 0}</strong>
+                    <strong className="text-gray-700 dark:text-gray-200">{summary?.uniqueCustomers || 0}</strong>
                   </span>
                   <span>
                     {t('dashboard.kpi.latestRate')}:{' '}
-                    <strong className="text-gray-700">
+                    <strong className="text-gray-700 dark:text-gray-200">
                       {summary?.latestRate ? summary.latestRate.toFixed(2) : '-'}
                     </strong>
                   </span>
@@ -1219,7 +1219,7 @@ const Dashboard: React.FC = () => {
               summary={() =>
                 filteredQuotations.length > 0 ? (
                   <Table.Summary fixed>
-                    <Table.Summary.Row className="font-semibold bg-gray-50">
+                    <Table.Summary.Row className="font-semibold bg-gray-50 dark:bg-gray-800">
                       <Table.Summary.Cell index={0} colSpan={5}>
                         {t('dashboard.tables.summaryTotal')} ({filteredQuotations.length})
                       </Table.Summary.Cell>

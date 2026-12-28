@@ -158,6 +158,7 @@ const Home: React.FC = () => {
       </div>
       <div className="block md:hidden">
         <List
+          loading={isLoading}
           dataSource={filteredData}
           renderItem={item => (
             <Card className="mb-2">

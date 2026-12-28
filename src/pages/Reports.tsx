@@ -85,12 +85,12 @@ const REPORT_TEMPLATES: Array<{
   icon: React.ReactNode
   accent: string
 }> = [
-  { key: 'general', icon: <FileTextOutlined />, accent: 'border-blue-500 bg-blue-50/70' },
-  { key: 'fiscal', icon: <AuditOutlined />, accent: 'border-amber-500 bg-amber-50/70' },
-  { key: 'receivables', icon: <ClockCircleOutlined />, accent: 'border-red-500 bg-red-50/70' },
-  { key: 'byCustomer', icon: <TeamOutlined />, accent: 'border-indigo-500 bg-indigo-50/70' },
-  { key: 'byProduct', icon: <ShoppingOutlined />, accent: 'border-teal-500 bg-teal-50/70' },
-  { key: 'cashflow', icon: <FundOutlined />, accent: 'border-green-500 bg-green-50/70' }
+  { key: 'general', icon: <FileTextOutlined />, accent: 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/50' },
+  { key: 'fiscal', icon: <AuditOutlined />, accent: 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/50' },
+  { key: 'receivables', icon: <ClockCircleOutlined />, accent: 'border-red-500 bg-red-50/70 dark:bg-red-950/50' },
+  { key: 'byCustomer', icon: <TeamOutlined />, accent: 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/50' },
+  { key: 'byProduct', icon: <ShoppingOutlined />, accent: 'border-teal-500 bg-teal-50/70 dark:bg-teal-950/50' },
+  { key: 'cashflow', icon: <FundOutlined />, accent: 'border-green-500 bg-green-50/70 dark:bg-green-950/50' }
 ]
 
 const Reports: React.FC = () => {
